@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyRequestAuth } from "@/lib/auth";
 import { readData, writeData } from "@/lib/localDb";
+import { apiErrorResponse } from "@/lib/apiError";
 import { parseMenuPrice } from "@/lib/formatPrice";
 
 export async function PUT(
@@ -16,7 +17,7 @@ export async function PUT(
     const { id } = await params;
     const body = await request.json();
 
-    const data = readData();
+    const data = await readData();
     const itemIndex = data.menuitems.findIndex((m) => m._id === id && m.restaurantId === payload.restaurantId);
     
     if (itemIndex === -1) {
@@ -42,12 +43,11 @@ export async function PUT(
     }
 
     item.updatedAt = new Date().toISOString();
-    writeData(data);
+    await writeData(data);
 
     return NextResponse.json({ success: true, data: item });
   } catch (error) {
-    console.error("Update menu item error:", error);
-    return NextResponse.json({ success: false, error: "Internal server error" }, { status: 500 });
+    return apiErrorResponse(error, "Update menu item error");
   }
 }
 
@@ -63,7 +63,7 @@ export async function DELETE(
   try {
     const { id } = await params;
 
-    const data = readData();
+    const data = await readData();
     const itemIndex = data.menuitems.findIndex((m) => m._id === id && m.restaurantId === payload.restaurantId);
     
     if (itemIndex === -1) {
@@ -71,11 +71,10 @@ export async function DELETE(
     }
 
     data.menuitems.splice(itemIndex, 1);
-    writeData(data);
+    await writeData(data);
 
     return NextResponse.json({ success: true, message: "Item deleted successfully" });
   } catch (error) {
-    console.error("Delete menu item error:", error);
-    return NextResponse.json({ success: false, error: "Internal server error" }, { status: 500 });
+    return apiErrorResponse(error, "Delete menu item error");
   }
 }

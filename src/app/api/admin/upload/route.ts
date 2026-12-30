@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyRequestAuth } from "@/lib/auth";
+import { apiErrorResponse } from "@/lib/apiError";
 import { writeFile, mkdir } from "fs/promises";
 import { join } from "path";
 
@@ -55,10 +56,6 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true, data: { url, publicId } });
   } catch (error) {
-    console.error("Upload error:", error);
-    return NextResponse.json(
-      { success: false, error: "Failed to upload image locally." },
-      { status: 500 }
-    );
+    return apiErrorResponse(error, "Upload error", "Failed to upload image locally.");
   }
 }

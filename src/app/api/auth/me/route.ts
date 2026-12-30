@@ -8,7 +8,7 @@ export async function GET() {
     return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
   }
 
-  const data = readData();
+  const data = await readData();
   const admin = data.adminusers.find((a) => a._id === payload.userId);
   if (!admin) {
     return NextResponse.json({ success: false, error: "User not found" }, { status: 404 });

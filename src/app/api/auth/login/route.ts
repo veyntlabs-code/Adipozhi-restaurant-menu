@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const data = readData();
+    const data = await readData();
     const admin = data.adminusers.find((a) => a.email === email.toLowerCase().trim());
     
     if (!admin) {

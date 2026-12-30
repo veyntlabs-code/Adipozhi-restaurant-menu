@@ -56,7 +56,7 @@ export async function getAuthPayload(): Promise<JWTPayload | null> {
   if (!payload) return null;
 
   try {
-    const data = readData();
+    const data = await readData();
     const exists = data.restaurants.find(r => r._id === payload.restaurantId);
     if (!exists && data.restaurants.length > 0) {
       payload.restaurantId = data.restaurants[0]._id;
@@ -79,7 +79,7 @@ export async function verifyRequestAuth(req: NextRequest): Promise<JWTPayload | 
   if (!payload) return null;
 
   try {
-    const data = readData();
+    const data = await readData();
     const exists = data.restaurants.find(r => r._id === payload.restaurantId);
     if (!exists && data.restaurants.length > 0) {
       payload.restaurantId = data.restaurants[0]._id;

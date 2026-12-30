@@ -7,7 +7,7 @@ export async function GET(
 ) {
   try {
     const { slug } = await params;
-    const data = readData();
+    const data = await readData();
 
     const restaurant = data.restaurants.find((r) => r.slug === slug && r.isActive);
     if (!restaurant) {

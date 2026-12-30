@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyRequestAuth } from "@/lib/auth";
 import { slugify } from "@/lib/slugify";
 import { readData, writeData } from "@/lib/localDb";
+import { apiErrorResponse } from "@/lib/apiError";
 
 export async function GET(request: NextRequest) {
   const payload = await verifyRequestAuth(request);
@@ -10,7 +11,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const data = readData();
+    const data = await readData();
     const restaurant = data.restaurants.find((r) => r._id === payload.restaurantId);
     
     if (!restaurant) {
@@ -19,8 +20,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({ success: true, data: restaurant });
   } catch (error) {
-    console.error("Get restaurant error:", error);
-    return NextResponse.json({ success: false, error: "Internal server error" }, { status: 500 });
+    return apiErrorResponse(error, "Get restaurant error");
   }
 }
 
@@ -33,7 +33,7 @@ export async function PUT(request: NextRequest) {
   try {
     const body = await request.json();
     
-    const data = readData();
+    const data = await readData();
     const restaurantIndex = data.restaurants.findIndex((r) => r._id === payload.restaurantId);
     
     if (restaurantIndex === -1) {
@@ -80,11 +80,10 @@ export async function PUT(request: NextRequest) {
     }
 
     restaurant.updatedAt = new Date().toISOString();
-    writeData(data);
+    await writeData(data);
 
     return NextResponse.json({ success: true, data: restaurant });
   } catch (error) {
-    console.error("Update restaurant error:", error);
-    return NextResponse.json({ success: false, error: "Internal server error" }, { status: 500 });
+    return apiErrorResponse(error, "Update restaurant error");
   }
 }

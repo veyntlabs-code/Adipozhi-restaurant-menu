@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyRequestAuth } from "@/lib/auth";
 import { readData, writeData } from "@/lib/localDb";
+import { apiErrorResponse } from "@/lib/apiError";
 import { parseMenuPrice } from "@/lib/formatPrice";
 import crypto from "crypto";
 
@@ -11,7 +12,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const data = readData();
+    const data = await readData();
     const { searchParams } = new URL(request.url);
     const categoryId = searchParams.get("categoryId");
     const availability = searchParams.get("availability");
@@ -37,8 +38,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({ success: true, data: items });
   } catch (error) {
-    console.error("Get menu items error:", error);
-    return NextResponse.json({ success: false, error: "Internal server error" }, { status: 500 });
+    return apiErrorResponse(error, "Get menu items error");
   }
 }
 
@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: "Invalid food type" }, { status: 400 });
     }
 
-    const data = readData();
+    const data = await readData();
     const newItem = {
       _id: crypto.randomBytes(12).toString("hex"),
       restaurantId: payload.restaurantId,
@@ -80,11 +80,10 @@ export async function POST(request: NextRequest) {
     };
 
     data.menuitems.push(newItem);
-    writeData(data);
+    await writeData(data);
 
     return NextResponse.json({ success: true, data: newItem }, { status: 201 });
   } catch (error) {
-    console.error("Create menu item error:", error);
-    return NextResponse.json({ success: false, error: "Internal server error" }, { status: 500 });
+    return apiErrorResponse(error, "Create menu item error");
   }
 }

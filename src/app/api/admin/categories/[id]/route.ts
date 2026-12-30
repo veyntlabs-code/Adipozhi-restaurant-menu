@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyRequestAuth } from "@/lib/auth";
 import { readData, writeData } from "@/lib/localDb";
+import { apiErrorResponse } from "@/lib/apiError";
 
 export async function PUT(
   request: NextRequest,
@@ -15,7 +16,7 @@ export async function PUT(
     const { id } = await params;
     const body = await request.json();
 
-    const data = readData();
+    const data = await readData();
     const categoryIndex = data.categories.findIndex((c) => c._id === id && c.restaurantId === payload.restaurantId);
     
     if (categoryIndex === -1) {
@@ -33,12 +34,11 @@ export async function PUT(
     }
 
     category.updatedAt = new Date().toISOString();
-    writeData(data);
+    await writeData(data);
 
     return NextResponse.json({ success: true, data: category });
   } catch (error) {
-    console.error("Update category error:", error);
-    return NextResponse.json({ success: false, error: "Internal server error" }, { status: 500 });
+    return apiErrorResponse(error, "Update category error");
   }
 }
 
@@ -54,7 +54,7 @@ export async function DELETE(
   try {
     const { id } = await params;
 
-    const data = readData();
+    const data = await readData();
     
     const itemCount = data.menuitems.filter((m) => m.categoryId === id && m.restaurantId === payload.restaurantId).length;
     if (itemCount > 0) {
@@ -70,11 +70,10 @@ export async function DELETE(
     }
 
     data.categories.splice(categoryIndex, 1);
-    writeData(data);
+    await writeData(data);
 
     return NextResponse.json({ success: true, message: "Category deleted successfully" });
   } catch (error) {
-    console.error("Delete category error:", error);
-    return NextResponse.json({ success: false, error: "Internal server error" }, { status: 500 });
+    return apiErrorResponse(error, "Delete category error");
   }
 }

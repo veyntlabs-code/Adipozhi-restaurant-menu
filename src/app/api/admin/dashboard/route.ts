@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyRequestAuth } from "@/lib/auth";
 import { readData } from "@/lib/localDb";
+import { apiErrorResponse } from "@/lib/apiError";
 
 export async function GET(request: NextRequest) {
   const payload = await verifyRequestAuth(request);
@@ -9,7 +10,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const data = readData();
+    const data = await readData();
 
     const menuItems = data.menuitems.filter((m) => m.restaurantId === payload.restaurantId);
     const totalItems = menuItems.length;
@@ -38,7 +39,6 @@ export async function GET(request: NextRequest) {
       },
     });
   } catch (error) {
-    console.error("Dashboard stats error:", error);
-    return NextResponse.json({ success: false, error: "Internal server error" }, { status: 500 });
+    return apiErrorResponse(error, "Dashboard stats error");
   }
 }
