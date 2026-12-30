@@ -14,7 +14,8 @@ export async function GET() {
     return NextResponse.json({ success: false, error: "User not found" }, { status: 404 });
   }
 
-  const { passwordHash, ...adminWithoutPassword } = admin;
+  const { passwordHash: _passwordHash, ...adminWithoutPassword } = admin;
+  void _passwordHash;
 
   return NextResponse.json({ success: true, data: adminWithoutPassword });
 }

@@ -58,10 +58,24 @@ export async function PUT(request: NextRequest) {
       }
     }
 
-    const allowed = ["name", "slug", "logo", "description", "phone", "address", "currency", "isActive"];
+    const allowed = [
+      "name",
+      "slug",
+      "logo",
+      "description",
+      "phone",
+      "address",
+      "parkingInfo",
+      "openingHours",
+      "googleRating",
+      "googleReviewsCount",
+      "currency",
+      "isActive",
+    ];
+    const restaurantRecord = restaurant as unknown as Record<string, unknown>;
     for (const key of allowed) {
       if (key in body) {
-        (restaurant as any)[key] = body[key];
+        restaurantRecord[key] = body[key];
       }
     }
 

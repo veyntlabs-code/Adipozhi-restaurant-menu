@@ -23,11 +23,12 @@ export async function PUT(
     }
 
     const category = data.categories[categoryIndex];
-    const allowed = ["name", "description", "displayOrder", "isActive"];
-    
+    const allowed = ["name", "description", "image", "displayOrder", "isActive"] as const;
+    const categoryRecord = category as unknown as Record<string, unknown>;
+
     for (const key of allowed) {
       if (key in body) {
-        (category as any)[key] = body[key];
+        categoryRecord[key] = body[key];
       }
     }
 

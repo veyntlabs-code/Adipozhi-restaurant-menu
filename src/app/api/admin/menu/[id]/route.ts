@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyRequestAuth } from "@/lib/auth";
 import { readData, writeData } from "@/lib/localDb";
+import { parseMenuPrice } from "@/lib/formatPrice";
 
 export async function PUT(
   request: NextRequest,
@@ -23,11 +24,20 @@ export async function PUT(
     }
 
     const item = data.menuitems[itemIndex];
-    const allowed = ["name", "description", "categoryId", "price", "image", "foodType", "isSpicy", "isFeatured", "isAvailable", "displayOrder"];
-    
+    const allowed = ["name", "description", "categoryId", "price", "image", "foodType", "isSpicy", "isFeatured", "isAvailable", "displayOrder"] as const;
+    const itemRecord = item as unknown as Record<string, unknown>;
+
     for (const key of allowed) {
       if (key in body) {
-        (item as any)[key] = body[key];
+        if (key === "price") {
+          const parsedPrice = parseMenuPrice(body.price);
+          if (parsedPrice === null) {
+            return NextResponse.json({ success: false, error: "Invalid price" }, { status: 400 });
+          }
+          item.price = parsedPrice;
+        } else {
+          itemRecord[key] = body[key];
+        }
       }
     }
 

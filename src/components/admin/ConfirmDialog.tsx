@@ -12,7 +12,14 @@ interface Props {
   variant?: "danger" | "warning";
 }
 
-export default function ConfirmDialog({ title, message, confirmLabel = "Delete", onConfirm, onCancel, variant = "danger" }: Props) {
+export default function ConfirmDialog({
+  title,
+  message,
+  confirmLabel = "Delete",
+  onConfirm,
+  onCancel,
+  variant = "danger",
+}: Props) {
   const [loading, setLoading] = useState(false);
 
   const handleConfirm = async () => {
@@ -25,33 +32,50 @@ export default function ConfirmDialog({ title, message, confirmLabel = "Delete",
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-      <div className="w-full max-w-sm bg-[#1a1a24] border border-[#2e2e3d] rounded-2xl shadow-2xl animate-fade-in">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#140a0a]/70 backdrop-blur-sm"
+      onClick={onCancel}
+    >
+      <div
+        className="w-full max-w-sm bg-[#fffcf7] border border-[#1a1a1a]/10 rounded-3xl shadow-2xl animate-fade-in overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="p-6 text-center">
-          <div className={`w-14 h-14 rounded-full mx-auto flex items-center justify-center mb-4 ${
-            variant === "danger" ? "bg-red-500/10 text-red-400" : "bg-yellow-500/10 text-yellow-400"
-          }`}>
+          <div
+            className={`w-14 h-14 rounded-full mx-auto flex items-center justify-center mb-4 ${
+              variant === "danger"
+                ? "bg-red-50 text-[#de2b2b] border border-red-200"
+                : "bg-amber-50 text-amber-600 border border-amber-200"
+            }`}
+          >
             <AlertTriangle size={26} />
           </div>
-          <h3 className="text-lg font-bold text-[#e8e8f0] mb-2">{title}</h3>
-          <p className="text-sm text-[#8888a0]">{message}</p>
+          <h3
+            className="text-xl font-bold text-[#1a1a1a] mb-2"
+            style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
+          >
+            {title}
+          </h3>
+          <p className="text-sm text-[#1a1a1a]/65 leading-relaxed">{message}</p>
         </div>
-        <div className="flex gap-3 px-6 pb-6">
+        <div className="flex gap-3 px-6 py-4 bg-[#f8efdc] border-t border-[#1a1a1a]/10">
           <button
             onClick={onCancel}
             disabled={loading}
-            className="flex-1 px-5 py-2.5 rounded-xl bg-[#22222f] text-[#8888a0] hover:text-[#e8e8f0] text-sm font-medium transition-colors disabled:opacity-50"
+            className="flex-1 px-5 py-2.5 rounded-full bg-white border border-[#1a1a1a]/15 text-[#1a1a1a]/75 hover:text-[#1a1a1a] text-xs font-bold uppercase tracking-wider transition-colors disabled:opacity-50 cursor-pointer"
           >
             Cancel
           </button>
           <button
             onClick={handleConfirm}
             disabled={loading}
-            className={`flex-1 px-5 py-2.5 rounded-xl text-white text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2 ${
-              variant === "danger" ? "bg-red-500 hover:bg-red-600" : "bg-yellow-500 hover:bg-yellow-600"
+            className={`flex-1 px-5 py-2.5 rounded-full text-white text-xs font-bold uppercase tracking-wider transition-colors disabled:opacity-50 flex items-center justify-center gap-2 shadow-md cursor-pointer ${
+              variant === "danger"
+                ? "bg-[#de2b2b] hover:bg-[#b91c1c] shadow-[#de2b2b]/25"
+                : "bg-amber-600 hover:bg-amber-700 shadow-amber-600/25"
             }`}
           >
-            {loading && <Loader2 size={16} className="animate-spin" />}
+            {loading && <Loader2 size={15} className="animate-spin" />}
             {loading ? "Processing..." : confirmLabel}
           </button>
         </div>

@@ -11,6 +11,10 @@ export interface LocalRestaurant {
   description?: string;
   phone?: string;
   address?: string;
+  parkingInfo?: string;
+  openingHours?: string;
+  googleRating?: number;
+  googleReviewsCount?: number;
   currency: string;
   isActive: boolean;
   createdAt: string;
@@ -46,7 +50,7 @@ export interface LocalMenuItem {
   categoryId: string;
   name: string;
   description?: string;
-  price: number;
+  price: number | string;
   image?: string;
   foodType: "VEG" | "NON_VEG" | "EGG";
   isSpicy: boolean;

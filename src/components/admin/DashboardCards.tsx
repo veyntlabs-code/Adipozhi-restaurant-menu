@@ -1,6 +1,6 @@
 "use client";
 
-import { UtensilsCrossed, CheckCircle, XCircle, Tag } from "lucide-react";
+import { UtensilsCrossed, CheckCircle2, XCircle, Tag } from "lucide-react";
 import type { DashboardStats } from "@/types";
 
 interface Props {
@@ -10,56 +10,60 @@ interface Props {
 const cards = [
   {
     key: "totalItems" as const,
-    label: "Total Items",
+    label: "Total Dishes",
     icon: UtensilsCrossed,
-    gradient: "from-blue-500/20 to-blue-600/10",
-    border: "border-blue-500/20",
-    iconColor: "text-blue-400",
-    valueColor: "text-blue-300",
+    accentBar: "bg-[#1a1a1a]",
+    iconBg: "bg-[#1a1a1a]/8 text-[#1a1a1a]",
+    valueColor: "text-[#1a1a1a]",
   },
   {
     key: "availableItems" as const,
     label: "Available",
-    icon: CheckCircle,
-    gradient: "from-emerald-500/20 to-emerald-600/10",
-    border: "border-emerald-500/20",
-    iconColor: "text-emerald-400",
-    valueColor: "text-emerald-300",
+    icon: CheckCircle2,
+    accentBar: "bg-emerald-600",
+    iconBg: "bg-emerald-50 text-emerald-700 border border-emerald-200/70",
+    valueColor: "text-emerald-700",
   },
   {
     key: "unavailableItems" as const,
     label: "Unavailable",
     icon: XCircle,
-    gradient: "from-red-500/20 to-red-600/10",
-    border: "border-red-500/20",
-    iconColor: "text-red-400",
-    valueColor: "text-red-300",
+    accentBar: "bg-[#de2b2b]",
+    iconBg: "bg-red-50 text-[#de2b2b] border border-red-200/70",
+    valueColor: "text-[#de2b2b]",
   },
   {
     key: "totalCategories" as const,
     label: "Categories",
     icon: Tag,
-    gradient: "from-purple-500/20 to-purple-600/10",
-    border: "border-purple-500/20",
-    iconColor: "text-purple-400",
-    valueColor: "text-purple-300",
+    accentBar: "bg-[#7c2627]",
+    iconBg: "bg-[#f8efdc] text-[#7c2627] border border-[#7c2627]/15",
+    valueColor: "text-[#7c2627]",
   },
 ];
 
 export default function DashboardCards({ stats }: Props) {
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      {cards.map(({ key, label, icon: Icon, gradient, border, iconColor, valueColor }) => (
+      {cards.map(({ key, label, icon: Icon, accentBar, iconBg, valueColor }) => (
         <div
           key={key}
-          className={`bg-gradient-to-br ${gradient} border ${border} rounded-2xl p-5 animate-fade-in`}
+          className="relative overflow-hidden bg-white border border-[#1a1a1a]/10 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all animate-fade-in"
         >
-          <div className="flex items-start justify-between">
+          <div className={`absolute top-0 left-0 right-0 h-1 ${accentBar}`} />
+          <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-medium text-[#8888a0] uppercase tracking-wider mb-1">{label}</p>
-              <p className={`text-3xl font-bold ${valueColor}`}>{stats[key]}</p>
+              <p className="text-[11px] font-bold text-[#1a1a1a]/55 uppercase tracking-widest mb-1.5">
+                {label}
+              </p>
+              <p
+                className={`text-3xl sm:text-4xl font-black ${valueColor}`}
+                style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
+              >
+                {stats[key]}
+              </p>
             </div>
-            <div className={`w-10 h-10 rounded-xl bg-[#1a1a24]/50 flex items-center justify-center ${iconColor}`}>
+            <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${iconBg}`}>
               <Icon size={20} />
             </div>
           </div>

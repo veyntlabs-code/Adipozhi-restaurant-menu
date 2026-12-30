@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { UtensilsCrossed, ArrowLeft } from "lucide-react";
 import RestaurantHeader from "@/components/public/RestaurantHeader";

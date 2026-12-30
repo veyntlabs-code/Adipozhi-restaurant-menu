@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Phone, MapPin, ImageIcon } from "lucide-react";
+import { Phone, MapPin } from "lucide-react";
 import type { IRestaurant } from "@/types";
 
 export default function RestaurantHeader({ restaurant }: { restaurant: IRestaurant }) {
@@ -11,7 +11,7 @@ export default function RestaurantHeader({ restaurant }: { restaurant: IRestaura
         {/* Centered Logo */}
         <div className="w-56 sm:w-64 h-16 relative">
           <Image
-            src={restaurant.logo || "/logo.png"}
+            src={restaurant.logo || "/adipozhi-logo.png"}
             alt="Restaurant Logo"
             fill
             priority

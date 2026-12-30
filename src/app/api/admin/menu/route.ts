@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyRequestAuth } from "@/lib/auth";
 import { readData, writeData } from "@/lib/localDb";
+import { parseMenuPrice } from "@/lib/formatPrice";
 import crypto from "crypto";
 
 export async function GET(request: NextRequest) {
@@ -16,23 +17,21 @@ export async function GET(request: NextRequest) {
     const availability = searchParams.get("availability");
     const foodType = searchParams.get("foodType");
 
-    let items: any[] = data.menuitems.filter((m) => m.restaurantId === payload.restaurantId);
-    
-    if (categoryId) items = items.filter((m) => m.categoryId === categoryId);
-    if (availability === "available") items = items.filter((m) => m.isAvailable);
-    if (availability === "unavailable") items = items.filter((m) => !m.isAvailable);
-    if (foodType) items = items.filter((m) => m.foodType === foodType);
+    const filtered = data.menuitems
+      .filter((m) => m.restaurantId === payload.restaurantId)
+      .filter((m) => (!categoryId || m.categoryId === categoryId))
+      .filter((m) => (availability === "available" ? m.isAvailable : availability === "unavailable" ? !m.isAvailable : true))
+      .filter((m) => (!foodType || m.foodType === foodType))
+      .sort((a, b) => {
+        if (a.displayOrder !== b.displayOrder) return a.displayOrder - b.displayOrder;
+        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+      });
 
-    items = items.sort((a, b) => {
-      if (a.displayOrder !== b.displayOrder) return a.displayOrder - b.displayOrder;
-      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-    });
-
-    items = items.map((item) => {
-      const cat = data.categories.find(c => c._id === item.categoryId);
+    const items = filtered.map((item) => {
+      const cat = data.categories.find((c) => c._id === item.categoryId);
       return {
         ...item,
-        categoryId: cat ? { _id: cat._id, name: cat.name } : item.categoryId
+        categoryId: cat ? { _id: cat._id, name: cat.name } : item.categoryId,
       };
     });
 
@@ -53,8 +52,9 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { name, description, categoryId, price, image, foodType, isSpicy, isFeatured, isAvailable, displayOrder } = body;
 
-    if (!name || !categoryId || price === undefined || !foodType) {
-      return NextResponse.json({ success: false, error: "Missing required fields" }, { status: 400 });
+    const parsedPrice = parseMenuPrice(price);
+    if (!name || !categoryId || parsedPrice === null || !foodType) {
+      return NextResponse.json({ success: false, error: "Missing or invalid required fields" }, { status: 400 });
     }
 
     if (typeof foodType !== 'string' || !foodType) {
@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
       categoryId,
       name: name.trim(),
       description: description?.trim(),
-      price: Number(price),
+      price: parsedPrice,
       image,
       foodType: foodType as "VEG" | "NON_VEG" | "EGG",
       isSpicy: Boolean(isSpicy),

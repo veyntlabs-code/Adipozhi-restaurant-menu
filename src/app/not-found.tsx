@@ -3,19 +3,34 @@ import { UtensilsCrossed } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#0f0f14] flex items-center justify-center p-4">
-      <div className="text-center">
-        <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#f17011]/20 to-[#f17011]/5 border border-[#f17011]/20 flex items-center justify-center mx-auto mb-6">
-          <UtensilsCrossed size={36} className="text-[#f17011]" />
+    <div className="min-h-screen bg-[#f8efdc] flex items-center justify-center p-4 text-[#1a1a1a]">
+      <div className="text-center max-w-sm bg-white border border-[#1a1a1a]/10 rounded-3xl p-8 shadow-sm">
+        <div className="w-16 h-16 rounded-2xl bg-[#de2b2b]/10 border border-[#de2b2b]/20 flex items-center justify-center mx-auto mb-5">
+          <UtensilsCrossed size={30} className="text-[#de2b2b]" />
         </div>
-        <h1 className="text-4xl font-bold text-[#e8e8f0] mb-2">404</h1>
-        <p className="text-[#8888a0] mb-6">Page not found</p>
-        <Link
-          href="/admin/login"
-          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#f17011] to-[#e25607] text-white font-medium text-sm hover:opacity-90 transition-opacity"
+        <h1
+          className="text-4xl font-black text-[#1a1a1a] mb-2"
+          style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
         >
-          Go to Admin
-        </Link>
+          404
+        </h1>
+        <p className="text-sm text-[#1a1a1a]/60 mb-6">
+          The page you&apos;re looking for couldn&apos;t be found.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-2.5 justify-center">
+          <Link
+            href="/menu/adipozhi"
+            className="px-5 py-2.5 rounded-full bg-[#de2b2b] hover:bg-[#b91c1c] text-[#f8efdc] font-bold text-xs uppercase tracking-wider transition-colors"
+          >
+            View Menu
+          </Link>
+          <Link
+            href="/admin/login"
+            className="px-5 py-2.5 rounded-full bg-[#faf5ea] border border-[#1a1a1a]/15 text-[#1a1a1a] hover:bg-[#efe4ce] font-bold text-xs uppercase tracking-wider transition-colors"
+          >
+            Admin Login
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { X, Loader2, Upload, ImageIcon } from "lucide-react";
+import { X, Loader2, Upload, Camera } from "lucide-react";
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import toast from "react-hot-toast";
@@ -71,32 +71,65 @@ export default function CategoryForm({ category, onClose, onSave }: Props) {
     }
   };
 
+  const previewImage =
+    form.image && form.image !== "/adipozhi-logo.png" ? form.image : "/adipozhi-rose-logo.jpg";
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-      <div className="w-full max-w-md bg-[#1a1a24] border border-[#2e2e3d] rounded-2xl shadow-2xl animate-fade-in max-h-[90vh] flex flex-col">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#2e2e3d]">
-          <h2 className="text-lg font-bold text-[#e8e8f0]">
-            {category ? "Edit Category" : "Add Category"}
-          </h2>
-          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#22222f] text-[#8888a0] hover:text-[#e8e8f0] transition-colors">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#140a0a]/70 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-md bg-[#fffcf7] border border-[#1a1a1a]/10 rounded-3xl shadow-2xl animate-fade-in max-h-[90vh] flex flex-col overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between px-6 py-4 bg-[#f8efdc] border-b border-[#1a1a1a]/10">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-[#de2b2b]">
+              Menu Section
+            </p>
+            <h2
+              className="text-xl font-bold text-[#1a1a1a]"
+              style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
+            >
+              {category ? "Edit Category" : "Add Category"}
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="w-9 h-9 flex items-center justify-center rounded-full bg-white/80 hover:bg-[#de2b2b] text-[#1a1a1a]/70 hover:text-white border border-[#1a1a1a]/10 transition-colors cursor-pointer"
+          >
             <X size={18} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-6 py-4 space-y-4 admin-scrollbar">
+        <form
+          id="category-form"
+          onSubmit={handleSubmit}
+          className="flex-1 overflow-y-auto px-6 py-5 space-y-4 admin-scrollbar"
+        >
           {/* Image upload */}
-          <div>
-            <label className="block text-xs font-medium text-[#8888a0] uppercase tracking-wider mb-2">Category Image</label>
-            <div className="flex gap-3">
+          <div className="bg-[#f8efdc]/55 border border-[#1a1a1a]/10 rounded-2xl p-4">
+            <label className="block text-[11px] font-bold text-[#1a1a1a]/65 uppercase tracking-wider mb-2.5">
+              Category Image
+            </label>
+            <div className="flex gap-3.5 items-center">
               <div
-                className="w-24 h-24 rounded-xl border-2 border-dashed border-[#2e2e3d] flex items-center justify-center cursor-pointer hover:border-[#f17011]/50 transition-colors overflow-hidden flex-shrink-0"
+                className="relative w-20 h-20 rounded-2xl border border-[#1a1a1a]/15 overflow-hidden flex-shrink-0 cursor-pointer group shadow-xs bg-white"
                 onClick={() => fileRef.current?.click()}
               >
-                {form.image ? (
-                  <Image src={form.image} alt="Preview" width={96} height={96} className="w-full h-full object-cover" />
-                ) : (
-                  <ImageIcon size={28} className="text-[#8888a0]" />
-                )}
+                <Image
+                  src={previewImage}
+                  alt="Preview"
+                  width={80}
+                  height={80}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                  <Camera size={18} />
+                </div>
               </div>
               <div className="flex-1">
                 <input
@@ -113,92 +146,100 @@ export default function CategoryForm({ category, onClose, onSave }: Props) {
                   type="button"
                   disabled={uploading}
                   onClick={() => fileRef.current?.click()}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#22222f] border border-[#2e2e3d] text-sm text-[#8888a0] hover:text-[#e8e8f0] hover:border-[#f17011]/40 transition-all disabled:opacity-50"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white border border-[#1a1a1a]/15 text-xs font-semibold text-[#1a1a1a] hover:border-[#de2b2b]/50 hover:text-[#de2b2b] transition-all disabled:opacity-50 cursor-pointer"
                 >
-                  {uploading ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
+                  {uploading ? <Loader2 size={15} className="animate-spin" /> : <Upload size={15} />}
                   {uploading ? "Uploading..." : "Upload Image"}
                 </button>
-                <p className="text-xs text-[#8888a0] mt-1.5">JPEG, PNG, WebP · Max 5MB</p>
-                {form.image && (
-                  <input
-                    type="text"
-                    value={form.image}
-                    onChange={(e) => setForm((f) => ({ ...f, image: e.target.value }))}
-                    placeholder="Or paste image URL..."
-                    className="mt-2 w-full px-3 py-1.5 rounded-lg bg-[#0f0f14] border border-[#2e2e3d] text-xs text-[#e8e8f0] placeholder:text-[#8888a0] focus:outline-none focus:border-[#f17011]/50"
-                  />
-                )}
+                <p className="text-[11px] text-[#1a1a1a]/50 mt-1.5">JPEG, PNG, WebP · Max 5MB</p>
+                <input
+                  type="text"
+                  value={form.image}
+                  onChange={(e) => setForm((f) => ({ ...f, image: e.target.value }))}
+                  placeholder="Or paste image URL..."
+                  className="mt-2 w-full px-3 py-1.5 rounded-lg bg-white border border-[#1a1a1a]/12 text-xs text-[#1a1a1a] placeholder:text-[#1a1a1a]/35 focus:outline-none focus:border-[#de2b2b]"
+                />
               </div>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#8888a0] uppercase tracking-wider mb-1.5">
-              Category Name <span className="text-red-400">*</span>
+            <label className="block text-[11px] font-bold text-[#1a1a1a]/65 uppercase tracking-wider mb-1.5">
+              Category Name <span className="text-[#de2b2b]">*</span>
             </label>
             <input
               type="text"
               value={form.name}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-              placeholder="e.g. Starters, Biryani, Desserts"
-              className="w-full px-4 py-2.5 rounded-xl bg-[#0f0f14] border border-[#2e2e3d] text-[#e8e8f0] placeholder:text-[#8888a0] focus:outline-none focus:border-[#f17011]/50 transition-colors text-sm"
+              placeholder="e.g. Starters, Biriyani's, Desserts"
+              className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#1a1a1a]/15 text-[#1a1a1a] placeholder:text-[#1a1a1a]/35 focus:outline-none focus:border-[#de2b2b] focus:ring-2 focus:ring-[#de2b2b]/12 transition-all text-sm shadow-xs"
               required
               autoFocus
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#8888a0] uppercase tracking-wider mb-1.5">Description</label>
+            <label className="block text-[11px] font-bold text-[#1a1a1a]/65 uppercase tracking-wider mb-1.5">
+              Description
+            </label>
             <textarea
               value={form.description}
               onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
               placeholder="Brief description of this category..."
               rows={2}
-              className="w-full px-4 py-2.5 rounded-xl bg-[#0f0f14] border border-[#2e2e3d] text-[#e8e8f0] placeholder:text-[#8888a0] focus:outline-none focus:border-[#f17011]/50 transition-colors text-sm resize-none"
+              className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#1a1a1a]/15 text-[#1a1a1a] placeholder:text-[#1a1a1a]/35 focus:outline-none focus:border-[#de2b2b] focus:ring-2 focus:ring-[#de2b2b]/12 transition-all text-sm resize-none shadow-xs"
             />
           </div>
 
-          <div className="flex gap-3">
+          <div className="flex gap-4 items-end">
             <div className="flex-1">
-              <label className="block text-xs font-medium text-[#8888a0] uppercase tracking-wider mb-1.5">Display Order</label>
+              <label className="block text-[11px] font-bold text-[#1a1a1a]/65 uppercase tracking-wider mb-1.5">
+                Display Order
+              </label>
               <input
                 type="number"
                 min="0"
                 value={form.displayOrder}
                 onChange={(e) => setForm((f) => ({ ...f, displayOrder: e.target.value }))}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#0f0f14] border border-[#2e2e3d] text-[#e8e8f0] focus:outline-none focus:border-[#f17011]/50 transition-colors text-sm"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#1a1a1a]/15 text-[#1a1a1a] focus:outline-none focus:border-[#de2b2b] focus:ring-2 focus:ring-[#de2b2b]/12 transition-all text-sm shadow-xs"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#8888a0] uppercase tracking-wider mb-1.5">Active</label>
+              <label className="block text-[11px] font-bold text-[#1a1a1a]/65 uppercase tracking-wider mb-1.5">
+                Visible
+              </label>
               <button
                 type="button"
                 onClick={() => setForm((f) => ({ ...f, isActive: !f.isActive }))}
-                className={`mt-0.5 relative inline-flex items-center h-9 w-16 rounded-xl transition-colors ${
-                  form.isActive ? "bg-emerald-500" : "bg-[#2e2e3d]"
+                className={`relative inline-flex items-center h-10 w-16 rounded-xl transition-colors cursor-pointer ${
+                  form.isActive ? "bg-emerald-600" : "bg-[#1a1a1a]/20"
                 }`}
               >
-                <span className={`inline-block w-6 h-6 bg-white rounded-lg shadow transition-transform ${
-                  form.isActive ? "translate-x-9" : "translate-x-1"
-                }`} />
+                <span
+                  className={`inline-block w-6 h-6 bg-white rounded-lg shadow transition-transform ${
+                    form.isActive ? "translate-x-8" : "translate-x-2"
+                  }`}
+                />
               </button>
             </div>
           </div>
         </form>
-        <div className="flex gap-3 px-6 py-4 border-t border-[#2e2e3d]">
+
+        <div className="flex gap-3 px-6 py-4 bg-[#f8efdc] border-t border-[#1a1a1a]/10">
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 px-5 py-2.5 rounded-xl bg-[#22222f] text-[#8888a0] hover:text-[#e8e8f0] text-sm font-medium transition-colors"
+            className="flex-1 px-5 py-2.5 rounded-full bg-white border border-[#1a1a1a]/15 text-[#1a1a1a]/75 hover:text-[#1a1a1a] hover:bg-[#faf5ea] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <button
-            onClick={handleSubmit}
+            type="submit"
+            form="category-form"
             disabled={saving}
-            className="flex-1 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#f17011] to-[#e25607] text-white text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+            className="flex-1 px-5 py-2.5 rounded-full bg-[#de2b2b] hover:bg-[#b91c1c] text-[#f8efdc] text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-md shadow-[#de2b2b]/25 cursor-pointer"
           >
-            {saving && <Loader2 size={16} className="animate-spin" />}
+            {saving && <Loader2 size={15} className="animate-spin" />}
             {saving ? "Saving..." : category ? "Update" : "Create"}
           </button>
         </div>

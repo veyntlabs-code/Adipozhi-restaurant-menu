@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { Flame, Star, ImageIcon, X } from "lucide-react";
+import { Flame, Star, X } from "lucide-react";
+import { formatMenuPrice } from "@/lib/formatPrice";
 import type { IMenuItem } from "@/types";
 
 interface Props {
@@ -43,18 +44,14 @@ export default function MenuItemCard({ item, currency, priority = false }: Props
       >
         {/* Image */}
         <div className="w-full h-32 sm:h-40 bg-rose-50 flex items-center justify-center flex-shrink-0 relative overflow-hidden">
-          {item.image ? (
-            <Image
-              src={item.image}
-              alt={item.name}
-              fill
-              priority={priority}
-              sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
-              className="object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-          ) : (
-            <ImageIcon size={28} className="text-rose-200" />
-          )}
+          <Image
+            src={item.image && item.image !== "/adipozhi-logo.png" ? item.image : "/adipozhi-rose-logo.jpg"}
+            alt={item.name}
+            fill
+            priority={priority}
+            sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
+          />
           
           {/* Veg/Non-veg indicator overlay */}
           <div className="absolute top-2 right-2 z-10 w-4 h-4 border-2 rounded-sm flex items-center justify-center bg-white/90 shadow-sm backdrop-blur-sm" style={{ borderColor: color }}>
@@ -93,7 +90,7 @@ export default function MenuItemCard({ item, currency, priority = false }: Props
 
           {/* Price */}
           <p className="text-base sm:text-lg font-bold text-rose-800 mt-2 sm:mt-3">
-            {currency}{item.price}
+            {formatMenuPrice(item.price, currency)}
           </p>
         </div>
       </div>
@@ -122,17 +119,13 @@ export default function MenuItemCard({ item, currency, priority = false }: Props
 
             {/* Modal Image */}
             <div className="w-full h-48 sm:h-64 bg-rose-50 flex items-center justify-center relative">
-              {item.image ? (
-                <Image
-                  src={item.image}
-                  alt={item.name}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 512px"
-                  className="object-cover"
-                />
-              ) : (
-                <ImageIcon size={48} className="text-rose-200" />
-              )}
+              <Image
+                src={item.image && item.image !== "/adipozhi-logo.png" ? item.image : "/adipozhi-rose-logo.jpg"}
+                alt={item.name}
+                fill
+                sizes="(max-width: 640px) 100vw, 512px"
+                className="object-cover"
+              />
             </div>
 
             {/* Modal Details */}
@@ -163,7 +156,7 @@ export default function MenuItemCard({ item, currency, priority = false }: Props
 
               <div className="flex items-center justify-between pt-4 border-t border-rose-100">
                 <p className="text-2xl font-bold text-rose-800">
-                  {currency}{item.price}
+                  {formatMenuPrice(item.price, currency)}
                 </p>
                 <button
                   onClick={closeModal}
