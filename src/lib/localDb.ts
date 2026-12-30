@@ -1,10 +1,29 @@
 import fs from "fs";
 import path from "path";
+import Redis from "ioredis";
 
 const DATA_FILE = path.join(process.cwd(), "data.json");
+const REDIS_URL = process.env.REDIS_URL;
 const KV_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const KV_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const KV_KEY = process.env.ADIPOZHI_DB_KEY || "adipozhi:db:v1";
+const DB_KEY = process.env.ADIPOZHI_DB_KEY || "adipozhi:db:v1";
+
+const globalForRedis = globalThis as unknown as { __adipozhiRedis?: Redis };
+
+function getRedisClient(): Redis | null {
+  if (!REDIS_URL) return null;
+  if (!globalForRedis.__adipozhiRedis) {
+    const client = new Redis(REDIS_URL, {
+      maxRetriesPerRequest: 2,
+      connectTimeout: 8000,
+    });
+    client.on("error", (err) => {
+      console.error("Redis client error:", err.message);
+    });
+    globalForRedis.__adipozhiRedis = client;
+  }
+  return globalForRedis.__adipozhiRedis;
+}
 
 /** Error thrown when attempting to write to data.json on a read-only deployment filesystem. */
 export class ReadOnlyStorageError extends Error {
@@ -108,33 +127,52 @@ async function kvCommand<T = unknown>(command: unknown[]): Promise<T | null> {
   return json.result ?? null;
 }
 
-/** Reads menu data from Vercel KV / Upstash Redis if configured, otherwise from local data.json. */
+/** Reads menu data from REDIS_URL, Vercel KV / Upstash REST, or local data.json. */
 export async function readData(): Promise<LocalData> {
+  const redis = getRedisClient();
+  if (redis) {
+    const raw = await redis.get(DB_KEY);
+    if (raw) {
+      return JSON.parse(raw) as LocalData;
+    }
+    const seed = readLocalFile();
+    await redis.set(DB_KEY, JSON.stringify(seed));
+    return seed;
+  }
+
   if (KV_URL && KV_TOKEN) {
-    const raw = await kvCommand<string>(["GET", KV_KEY]);
+    const raw = await kvCommand<string>(["GET", DB_KEY]);
     if (raw) {
       return typeof raw === "string" ? (JSON.parse(raw) as LocalData) : (raw as unknown as LocalData);
     }
     const seed = readLocalFile();
-    await kvCommand(["SET", KV_KEY, JSON.stringify(seed)]);
+    await kvCommand(["SET", DB_KEY, JSON.stringify(seed)]);
     return seed;
   }
+
   return readLocalFile();
 }
 
-/** Persists menu data to Vercel KV / Upstash Redis if configured, or local data.json. */
+/** Persists menu data to REDIS_URL, Vercel KV / Upstash REST, or local data.json. */
 export async function writeData(data: LocalData): Promise<void> {
-  if (KV_URL && KV_TOKEN) {
-    await kvCommand(["SET", KV_KEY, JSON.stringify(data)]);
+  const redis = getRedisClient();
+  if (redis) {
+    await redis.set(DB_KEY, JSON.stringify(data));
     return;
   }
+
+  if (KV_URL && KV_TOKEN) {
+    await kvCommand(["SET", DB_KEY, JSON.stringify(data)]);
+    return;
+  }
+
   try {
     fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), "utf-8");
   } catch (err) {
     const code = (err as NodeJS.ErrnoException | undefined)?.code;
     if (code === "EROFS" || code === "EACCES" || code === "EPERM") {
       throw new ReadOnlyStorageError(
-        "Read-only deployment: changes cannot be saved to data.json without a database. Connect Vercel KV / Upstash Redis (KV_REST_API_URL & KV_REST_API_TOKEN) or edit locally."
+        "Read-only deployment: changes cannot be saved to data.json without a database. Add REDIS_URL (or KV_REST_API_URL & KV_REST_API_TOKEN) in your hosting environment variables."
       );
     }
     throw err;
