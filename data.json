@@ -225,11 +225,11 @@
       "_id": "77a3ec138ba5a80cb58682ae",
       "restaurantId": "f532cf1adf4b80b9d6997617",
       "name": "SHAWARMA",
-      "image": "/adipozhi-rose-logo.jpg",
+      "image": "/menu-items/22-shawarma/roll-shawarma.webp",
       "displayOrder": 19,
       "isActive": true,
       "createdAt": "2026-12-30T09:44:03.975Z",
-      "updatedAt": "2026-12-30T09:56:06.933Z"
+      "updatedAt": "2026-12-31T05:32:10.355Z"
     },
     {
       "_id": "da3b34a58b2afcaeb655d745",
@@ -1377,11 +1377,11 @@
       "foodType": "NON_VEG",
       "isSpicy": false,
       "isFeatured": false,
-      "image": "/adipozhi-rose-logo.jpg",
+      "image": "/menu-items/11-biriyanis/tandoori-briyani.webp",
       "isAvailable": true,
       "displayOrder": 70,
       "createdAt": "2026-12-30T09:44:03.975Z",
-      "updatedAt": "2026-12-30T09:56:06.933Z"
+      "updatedAt": "2026-12-31T05:32:10.355Z"
     },
     {
       "_id": "ee93fe105fd1254322253c0f",
@@ -1441,11 +1441,11 @@
       "foodType": "NON_VEG",
       "isSpicy": false,
       "isFeatured": false,
-      "image": "/adipozhi-rose-logo.jpg",
+      "image": "/menu-items/11-biriyanis/grill-briyani.webp",
       "isAvailable": true,
       "displayOrder": 74,
       "createdAt": "2026-12-30T09:44:03.975Z",
-      "updatedAt": "2026-12-30T09:56:06.933Z"
+      "updatedAt": "2026-12-31T05:32:10.355Z"
     },
     {
       "_id": "bc4117410624639e6004bbd4",
@@ -2305,11 +2305,11 @@
       "foodType": "NON_VEG",
       "isSpicy": false,
       "isFeatured": true,
-      "image": "/adipozhi-rose-logo.jpg",
+      "image": "/menu-items/17-special-items/555-chicken.webp",
       "isAvailable": true,
       "displayOrder": 128,
       "createdAt": "2026-12-30T09:44:03.975Z",
-      "updatedAt": "2026-12-30T09:56:06.933Z"
+      "updatedAt": "2026-12-31T05:32:10.355Z"
     },
     {
       "_id": "3d93dab427dddd27e8894cda",
@@ -2321,11 +2321,11 @@
       "foodType": "NON_VEG",
       "isSpicy": false,
       "isFeatured": true,
-      "image": "/adipozhi-rose-logo.jpg",
+      "image": "/menu-items/17-special-items/adipozhi-special-tikka.webp",
       "isAvailable": true,
       "displayOrder": 129,
       "createdAt": "2026-12-30T09:44:03.975Z",
-      "updatedAt": "2026-12-30T09:56:06.933Z"
+      "updatedAt": "2026-12-31T05:32:10.355Z"
     },
     {
       "_id": "e3c6be5d470a6b00c6541ee9",
@@ -2353,11 +2353,11 @@
       "foodType": "NON_VEG",
       "isSpicy": false,
       "isFeatured": true,
-      "image": "/adipozhi-rose-logo.jpg",
+      "image": "/menu-items/17-special-items/adipozhi-special-poricha-kozhi.webp",
       "isAvailable": true,
       "displayOrder": 131,
       "createdAt": "2026-12-30T09:44:03.975Z",
-      "updatedAt": "2026-12-30T09:56:06.933Z"
+      "updatedAt": "2026-12-31T05:32:10.355Z"
     },
     {
       "_id": "0408a8f2c83433765b650035",
@@ -2481,11 +2481,11 @@
       "foodType": "NON_VEG",
       "isSpicy": false,
       "isFeatured": false,
-      "image": "/adipozhi-rose-logo.jpg",
+      "image": "/menu-items/22-shawarma/roll-shawarma.webp",
       "isAvailable": true,
       "displayOrder": 139,
       "createdAt": "2026-12-30T09:44:03.975Z",
-      "updatedAt": "2026-12-30T09:56:06.933Z"
+      "updatedAt": "2026-12-31T05:32:10.355Z"
     },
     {
       "_id": "3d2b689b7ca18df9331df4d2",
@@ -2497,11 +2497,11 @@
       "foodType": "NON_VEG",
       "isSpicy": false,
       "isFeatured": false,
-      "image": "/adipozhi-rose-logo.jpg",
+      "image": "/menu-items/22-shawarma/plate-shawarma.webp",
       "isAvailable": true,
       "displayOrder": 140,
       "createdAt": "2026-12-30T09:44:03.975Z",
-      "updatedAt": "2026-12-30T09:56:06.933Z"
+      "updatedAt": "2026-12-31T05:32:10.355Z"
     },
     {
       "_id": "ee5743656d8fe0357a8fb39d",
@@ -2593,11 +2593,11 @@
       "foodType": "VEG",
       "isSpicy": false,
       "isFeatured": false,
-      "image": "/adipozhi-rose-logo.jpg",
+      "image": "/menu-items/19-fresh-juice/ginger-lemon.webp",
       "isAvailable": true,
       "displayOrder": 146,
       "createdAt": "2026-12-30T09:44:03.975Z",
-      "updatedAt": "2026-12-30T09:56:06.933Z"
+      "updatedAt": "2026-12-31T05:32:10.355Z"
     },
     {
       "_id": "4336c10525e5f6ab684bc6f7",
@@ -2609,11 +2609,11 @@
       "foodType": "VEG",
       "isSpicy": false,
       "isFeatured": false,
-      "image": "/adipozhi-rose-logo.jpg",
+      "image": "/menu-items/19-fresh-juice/pineapple-lemon.webp",
       "isAvailable": true,
       "displayOrder": 147,
       "createdAt": "2026-12-30T09:44:03.975Z",
-      "updatedAt": "2026-12-30T09:56:06.933Z"
+      "updatedAt": "2026-12-31T05:32:10.355Z"
     },
     {
       "_id": "08e52bcb294e5c9e14579805",
