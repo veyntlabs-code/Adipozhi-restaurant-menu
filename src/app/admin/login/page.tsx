@@ -1,13 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Eye, EyeOff, Loader2, ArrowRight, Lock, Mail } from "lucide-react";
 import toast, { Toaster } from "react-hot-toast";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [form, setForm] = useState({ email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -29,10 +27,17 @@ export default function LoginPage() {
       const data = await res.json();
       if (!data.success) throw new Error(data.error);
       toast.success(`Welcome back, ${data.data.name}!`);
-      setTimeout(() => router.push("/admin/dashboard"), 500);
+      const params = new URLSearchParams(window.location.search);
+      const redirectParam = params.get("redirect");
+      const target =
+        redirectParam && redirectParam.startsWith("/admin") && redirectParam !== "/admin/login"
+          ? redirectParam
+          : "/admin/dashboard";
+      setTimeout(() => {
+        window.location.assign(target);
+      }, 250);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Login failed");
-    } finally {
       setLoading(false);
     }
   };

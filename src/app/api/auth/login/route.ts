@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { readData } from "@/lib/localDb";
-import { signToken, setAuthCookie } from "@/lib/auth";
+import { signToken, attachAuthCookie } from "@/lib/auth";
 
 export async function POST(request: NextRequest) {
   try {
@@ -40,9 +40,7 @@ export async function POST(request: NextRequest) {
       role: admin.role,
     });
 
-    await setAuthCookie(token);
-
-    return NextResponse.json({
+    const response = NextResponse.json({
       success: true,
       data: {
         name: admin.name,
@@ -50,6 +48,8 @@ export async function POST(request: NextRequest) {
         role: admin.role,
       },
     });
+    attachAuthCookie(response, token, request);
+    return response;
   } catch (error) {
     console.error("Login error:", error);
     return NextResponse.json(

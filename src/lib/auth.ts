@@ -1,6 +1,6 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import type { JWTPayload } from "@/types";
 import { readData } from "@/lib/localDb";
 
@@ -28,11 +28,29 @@ export async function verifyToken(token: string): Promise<JWTPayload | null> {
   }
 }
 
-export async function setAuthCookie(token: string): Promise<void> {
+export function isHttpsRequest(req: NextRequest): boolean {
+  const forwardedProto = req.headers.get("x-forwarded-proto");
+  if (forwardedProto) {
+    return forwardedProto.split(",")[0].trim() === "https";
+  }
+  return req.nextUrl.protocol === "https:";
+}
+
+export function attachAuthCookie(res: NextResponse, token: string, req: NextRequest): void {
+  res.cookies.set(COOKIE_NAME, token, {
+    httpOnly: true,
+    secure: isHttpsRequest(req),
+    sameSite: "lax",
+    maxAge: 60 * 60 * 24 * 7, // 7 days
+    path: "/",
+  });
+}
+
+export async function setAuthCookie(token: string, secure = false): Promise<void> {
   const cookieStore = await cookies();
   cookieStore.set(COOKIE_NAME, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure,
     sameSite: "lax",
     maxAge: 60 * 60 * 24 * 7, // 7 days
     path: "/",
